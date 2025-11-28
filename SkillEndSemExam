@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Drag & Drop Courses</title>
+  <style>
+    ul { list-style:none; padding:0; width:250px; }
+    li { padding:10px; margin:5px 0; background:#ddd; cursor:grab; }
+    .dragging { opacity:0.5; }
+  </style>
+</head>
+<body>
+
+<h3>Course List (Drag & Drop)</h3>
+
+<ul id="list">
+  <li draggable="true">Python</li>
+  <li draggable="true">Data Structures</li>
+  <li draggable="true">Networks</li>
+  <li draggable="true">DBMS</li>
+  <li draggable="true">Web Dev</li>
+</ul>
+
+<pre id="out"></pre>
+
+<script>
+const list = document.getElementById("list");
+const out = document.getElementById("out");
+let drag = null;
+
+list.addEventListener("dragstart", e => {
+  drag = e.target;
+  e.target.classList.add("dragging");
+});
+
+list.addEventListener("dragend", e => {
+  e.target.classList.remove("dragging");
+  showOrder();
+});
+
+list.addEventListener("dragover", e => {
+  e.preventDefault();
+  const items = [...list.querySelectorAll("li:not(.dragging)")];
+  const y = e.clientY;
+  let next = items.find(item => y < item.offsetTop + item.offsetHeight/2);
+  list.insertBefore(drag, next);
+});
+
+function showOrder() {
+  out.textContent = [...list.children].map(i => i.textContent);
+}
+</script>
+
+</body>
